@@ -21,7 +21,6 @@ uptime    : on GitHub since 2025
 | Name | What it is | Written in |
 |---|---|---|
 | [`Leechio`](https://github.com/tr33k/Leechio) | TorrentLeech addon for Stremio with its own libtorrent streaming engine | JavaScript, Python |
-| [`3NCD3C`](https://github.com/tr33k/3NCD3C) | Command-line Caesar cipher for text and files | C++ |
 | [`fs0s_grub_theme`](https://github.com/tr33k/fs0s_grub_theme-) | A GRUB boot menu theme with an install script | Shell |
 
 ## `$ which --all`
