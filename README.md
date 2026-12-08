@@ -25,4 +25,4 @@ EXIT STATUS
 
 **SEE ALSO** [`leechio(1)`](https://github.com/tr33k/Leechio), [`grub-theme(5)`](https://github.com/tr33k/fs0s_grub_theme-)
 
-<img src="https://komarev.com/ghpvc/?username=tr33k&label=reads&color=000&style=flat-square" alt="profile views" />
+<img src="https://komarev.com/ghpvc/?username=tr33k&label=reads&color=555555&style=flat-square" alt="profile views" />
