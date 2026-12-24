@@ -3,6 +3,21 @@
 I build open-source tools for media, networking, automation and Linux.
 
 <!-- stats:start -->
+```text
+$ neofetch
+    .--.      deva@tr33k
+   |o_o |     ----------
+   |:_/ |     uptime     1y 10m
+  //   \ \    commits    209
+ (|     | )   merged prs 17
+/'\_   _/`\   stars      20
+\___)=(___/   downloads  870
+
+Rust        ████████░░░░░░░░░░░░  41.4%
+TypeScript  ████████░░░░░░░░░░░░  40.8%
+JavaScript  ██░░░░░░░░░░░░░░░░░░  10.4%
+HTML        █░░░░░░░░░░░░░░░░░░░   3.5%
+```
 <!-- stats:end -->
 
 ### Projects
