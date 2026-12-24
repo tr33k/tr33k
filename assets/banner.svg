@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 410" role="img" aria-label="TR33K. commits: 209, merged prs: 17, stars: 44, downloads: 875, uptime: 1Y 10M">
+<style>
+text{font-family:'JetBrains Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono','Liberation Mono',monospace}
+.v{font-size:32px;font-weight:700;fill:#fcee0a}
+.l{font-size:15px;font-weight:600;fill:#00e5ff;letter-spacing:1px}
+.g{font-size:15px;font-weight:600;fill:#d9e6ee}
+.k{font-weight:700;fill:#0a0910}
+.a{animation:a 5s steps(1) infinite}.b{animation:b 5s steps(1) infinite}
+.s{animation:s 6s linear infinite}
+@keyframes a{0%,86%,100%{transform:translate(-5px,0)}88%{transform:translate(-16px,2px)}91%{transform:translate(9px,-2px)}94%{transform:translate(-9px,0)}}
+@keyframes b{0%,86%,100%{transform:translate(5px,0)}88%{transform:translate(14px,-2px)}91%{transform:translate(-10px,2px)}94%{transform:translate(8px,0)}}
+@keyframes s{from{transform:translateY(0)}to{transform:translateY(250px)}}
+@media(prefers-reduced-motion:reduce){.a,.b,.s{animation:none}.a{transform:translate(-5px,0)}.b{transform:translate(5px,0)}}
+</style>
+<defs>
+<g id="logo" fill-rule="evenodd"><path transform="translate(0)" d="M0 0H88V14L78 24H56V110H32V24H0Z"/><path transform="translate(100)" d="M0 0H70L84 14V52L72 65L88 110H61L46 68H24V110H0ZM24 23V46H60V23Z"/><path transform="translate(200)" d="M0 0H70L84 14V46L76 55L84 64V96L70 110H0V86H60V66H18V44H60V24H0Z"/><path transform="translate(300)" d="M0 0H70L84 14V46L76 55L84 64V96L70 110H0V86H60V66H18V44H60V24H0Z"/><path transform="translate(400)" d="M0 0H24V42H33L58 0H86L54 54L88 110H60L33 66H24V110H0Z"/></g>
+<clipPath id="frame"><path d="M0 0H812L840 28V410H28L0 382Z"/></clipPath>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#00e5ff" stop-opacity="0"/><stop offset="1" stop-color="#00e5ff" stop-opacity=".16"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="840" height="410" fill="#0a0910"/>
+<rect y="180" width="840" height="230" fill="url(#scan)"/>
+<rect class="s" y="120" width="840" height="40" fill="url(#beam)"/>
+<path d="M0 0H840V170H566L544 192H0Z" fill="#fcee0a"/>
+<path d="M556 192L574 174H840V179H577L564 192Z" fill="#ff2a5f"/>
+<g transform="translate(36 40)">
+<g class="a" fill="#00e5ff"><use xlink:href="#logo" href="#logo"/></g>
+<g class="b" fill="#ff2a5f"><use xlink:href="#logo" href="#logo"/></g>
+<use xlink:href="#logo" href="#logo" fill="#0a0910"/>
+<path d="M-36 71H474" stroke="#fcee0a" stroke-width="3"/>
+</g>
+<text x="580" y="66" class="k" font-size="34">DEVA</text>
+<text x="580" y="91" class="k" font-size="16">OPEN-SOURCE DEVELOPER</text>
+<text x="580" y="113" class="k" font-size="16">ONLINE SINCE 2025.01</text>
+<g fill="#0a0910"><rect x="580" y="128" width="5.1" height="26"/><rect x="589.1" y="128" width="1.7" height="26"/><rect x="594.8000000000001" y="128" width="8.5" height="26"/><rect x="607.3000000000001" y="128" width="3.4" height="26"/><rect x="614.7" y="128" width="1.7" height="26"/><rect x="620.4000000000001" y="128" width="6.8" height="26"/><rect x="631.2" y="128" width="1.7" height="26"/><rect x="636.9000000000001" y="128" width="3.4" height="26"/><rect x="644.3000000000001" y="128" width="10.2" height="26"/><rect x="658.5000000000001" y="128" width="1.7" height="26"/><rect x="664.2000000000002" y="128" width="5.1" height="26"/><rect x="673.3000000000002" y="128" width="3.4" height="26"/><rect x="680.7000000000002" y="128" width="1.7" height="26"/><rect x="686.4000000000002" y="128" width="8.5" height="26"/><rect x="698.9000000000002" y="128" width="1.7" height="26"/><rect x="704.6000000000003" y="128" width="5.1" height="26"/><rect x="713.7000000000003" y="128" width="1.7" height="26"/><rect x="719.4000000000003" y="128" width="3.4" height="26"/><rect x="726.8000000000003" y="128" width="6.8" height="26"/><rect x="737.6000000000003" y="128" width="1.7" height="26"/><rect x="743.3000000000003" y="128" width="1.7" height="26"/><rect x="749.0000000000003" y="128" width="5.1" height="26"/></g>
+<path d="M32 222V286" stroke="#ff2a5f" stroke-width="3"/><text x="46" y="252" class="v">209</text><text x="46" y="282" class="l">COMMITS</text><path d="M189 222V286" stroke="#ff2a5f" stroke-width="3"/><text x="203" y="252" class="v">17</text><text x="203" y="282" class="l">MERGED PRS</text><path d="M346 222V286" stroke="#ff2a5f" stroke-width="3"/><text x="360" y="252" class="v">44</text><text x="360" y="282" class="l">STARS</text><path d="M503 222V286" stroke="#ff2a5f" stroke-width="3"/><text x="517" y="252" class="v">875</text><text x="517" y="282" class="l">DOWNLOADS</text><path d="M660 222V286" stroke="#ff2a5f" stroke-width="3"/><text x="674" y="252" class="v">1Y 10M</text><text x="674" y="282" class="l">UPTIME</text>
+<path d="M37.0 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M53.2 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M69.3 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M85.5 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M101.7 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M117.8 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M134.0 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M150.2 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M166.3 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M182.5 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M198.7 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M214.8 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M231.0 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M247.2 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M263.3 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M279.5 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M295.7 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M311.8 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M328.0 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M344.2 326h11l-5 22h-11z" fill="#00e5ff"/><path d="M360.3 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M376.5 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M392.7 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M408.8 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M425.0 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M441.2 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M457.3 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M473.5 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M489.7 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M505.8 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M522.0 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M538.2 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M554.3 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M570.5 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M586.7 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M602.8 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M619.0 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M635.2 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M651.3 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M667.5 326h11l-5 22h-11z" fill="#fcee0a"/><path d="M683.7 326h11l-5 22h-11z" fill="#ff2a5f"/><path d="M699.8 326h11l-5 22h-11z" fill="#ff2a5f"/><path d="M716.0 326h11l-5 22h-11z" fill="#ff2a5f"/><path d="M732.2 326h11l-5 22h-11z" fill="#ff2a5f"/><path d="M748.3 326h11l-5 22h-11z" fill="#ff2a5f"/><path d="M764.5 326h11l-5 22h-11z" fill="#a970ff"/><path d="M780.7 326h11l-5 22h-11z" fill="#a970ff"/><path d="M796.8 326h11l-5 22h-11z" fill="#2b2840"/>
+<path d="M35 370h9l-3 13h-9z" fill="#00e5ff"/><text x="52" y="382" class="g">RUST <tspan fill="#8a93a8">41%</tspan></text><path d="M232 370h9l-3 13h-9z" fill="#fcee0a"/><text x="249" y="382" class="g">TYPESCRIPT <tspan fill="#8a93a8">41%</tspan></text><path d="M429 370h9l-3 13h-9z" fill="#ff2a5f"/><text x="446" y="382" class="g">JAVASCRIPT <tspan fill="#8a93a8">10%</tspan></text><path d="M626 370h9l-3 13h-9z" fill="#a970ff"/><text x="643" y="382" class="g">HTML <tspan fill="#8a93a8">4%</tspan></text>
+<path d="M1 1V381L29 409H839V180" fill="none" stroke="#00e5ff" stroke-width="2"/>
+</g>
+</svg>

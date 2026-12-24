@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 410 158" role="img" aria-label="fs0s_grub_theme: GRUB boot menu theme with an install script.">
+<style>text{font-family:'JetBrains Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<path d="M1 1H387L409 23V149H23L1 127Z" fill="#12101c" stroke="#00e5ff" stroke-width="2"/>
+<path d="M1 1H9V135L1 127Z" fill="#fcee0a"/>
+<path d="M372 32L384 44L372 56" fill="none" stroke="#ff2a5f" stroke-width="4"/>
+<text x="28" y="46" font-size="24" font-weight="700" fill="#fcee0a">fs0s_grub_theme</text>
+<text x="28" y="75" font-size="15" fill="#d9e6ee">GRUB boot menu theme with an</text>
+<text x="28" y="95" font-size="15" fill="#d9e6ee">install script.</text>
+<text x="28" y="129" font-size="14" font-weight="600" fill="#00e5ff">Shell  /  1 star</text>
+</svg>

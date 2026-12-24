@@ -1,29 +1,16 @@
-# Deva <sup>(tr33k)</sup>
+<div align="center">
+
+<a href="https://github.com/tr33k?tab=repositories"><img src="assets/banner.svg" width="784" alt="TR33K. Deva, open-source developer. Live GitHub stats and top languages."></a>
 
 I build open-source tools for media, networking, automation and Linux.
 
-<!-- stats:start -->
-```text
-$ neofetch
-    .--.      deva@tr33k
-   |o_o |     ----------
-   |:_/ |     uptime     1y 10m
-  //   \ \    commits    209
- (|     | )   merged prs 17
-/'\_   _/`\   stars      20
-\___)=(___/   downloads  870
+<a href="https://github.com/tr33k/stremio-premium"><img src="assets/stremio-premium.svg" width="390" alt="Stremio Premium: unofficial Stremio desktop client"></a>
+<a href="https://github.com/tr33k/smart-lg-remote"><img src="assets/smart-lg-remote.svg" width="390" alt="Smart LG Remote: Android remote for LG webOS TVs"></a>
+<a href="https://github.com/tr33k/rustorrent"><img src="assets/rustorrent.svg" width="390" alt="rustorrent: BitTorrent client in Rust"></a>
+<a href="https://github.com/tr33k/Leechio"><img src="assets/Leechio.svg" width="390" alt="Leechio: self-hosted TorrentLeech addon for Stremio"></a>
+<a href="https://github.com/tr33k/fs0s_grub_theme-"><img src="assets/fs0s_grub_theme-.svg" width="390" alt="fs0s_grub_theme: GRUB boot menu theme"></a>
+<a href="https://github.com/tr33k?tab=repositories"><img src="assets/all-repos.svg" width="390" alt="All repositories"></a>
 
-Rust        ████████░░░░░░░░░░░░  41.4%
-TypeScript  ████████░░░░░░░░░░░░  40.8%
-JavaScript  ██░░░░░░░░░░░░░░░░░░  10.4%
-HTML        █░░░░░░░░░░░░░░░░░░░   3.5%
-```
-<!-- stats:end -->
+<sub>Stremio Premium is built on <a href="https://github.com/REVENGE977/stremio-enhanced">Stremio Enhanced</a>.</sub>
 
-### Projects
-
-- **[Stremio Premium](https://github.com/tr33k/stremio-premium)**: unofficial Stremio desktop client with skip intro, media info, subtitle styling and night mode, built on [Stremio Enhanced](https://github.com/REVENGE977/stremio-enhanced)
-- **[Smart LG Remote](https://github.com/tr33k/smart-lg-remote)**: Android remote for LG webOS TVs with a touchpad and offline voice commands
-- **[rustorrent](https://github.com/tr33k/rustorrent)**: BitTorrent client in Rust with DHT, magnet links and a live terminal dashboard
-- **[Leechio](https://github.com/tr33k/Leechio)**: self-hosted TorrentLeech addon for Stremio that streams while downloading
-- **[fs0s_grub_theme](https://github.com/tr33k/fs0s_grub_theme-)**: GRUB boot menu theme with an install script
+</div>

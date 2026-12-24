@@ -1,18 +1,17 @@
-// Writes a neofetch-style stats block into README.md. No dependencies.
-import { readFileSync, writeFileSync } from "node:fs";
+// Fetches live GitHub stats and redraws the SVGs in assets/. No dependencies.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { banner, card } from "./render.mjs";
 
 const USER = "tr33k";
-const TOP_LANGS = 4;
 // Copies of other people's projects that GitHub does not mark as forks.
+// Left out of languages and downloads; stars count every repo.
 const EXCLUDE = ["mobile", "SurfSense", "vprofile-project"];
-const TUX = [
-  "    .--.    ",
-  "   |o_o |   ",
-  "   |:_/ |   ",
-  "  //   \\ \\  ",
-  " (|     | ) ",
-  "/'\\_   _/`\\ ",
-  "\\___)=(___/ ",
+export const PROJECTS = [
+  { repo: "stremio-premium", title: "Stremio Premium", lines: ["Unofficial Stremio desktop client.", "Skip intro, media info, night mode."] },
+  { repo: "smart-lg-remote", title: "Smart LG Remote", lines: ["Android remote for LG webOS TVs.", "Touchpad and offline voice commands."] },
+  { repo: "rustorrent", title: "rustorrent", lines: ["BitTorrent client in Rust. DHT, magnet", "links and a live terminal dashboard."] },
+  { repo: "Leechio", title: "Leechio", lines: ["Self-hosted TorrentLeech addon for", "Stremio. Streams while downloading."] },
+  { repo: "fs0s_grub_theme-", title: "fs0s_grub_theme", lines: ["GRUB boot menu theme with an", "install script."] },
 ];
 
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "profile-stats" };
@@ -24,54 +23,50 @@ async function api(path) {
   return res.json();
 }
 
-const user = await api(`users/${USER}`);
-const repos = (await api(`users/${USER}/repos?per_page=100&type=owner`)).filter(
-  (r) => !r.fork && !EXCLUDE.includes(r.name),
-);
-const commits = await api(`search/commits?q=author:${USER}&per_page=1`);
-const prs = await api(`search/issues?q=author:${USER}+type:pr+is:merged&per_page=1`);
-
-let downloads = 0;
-const langs = {};
-for (const repo of repos) {
-  for (const release of await api(`repos/${USER}/${repo.name}/releases?per_page=100`))
-    for (const asset of release.assets) downloads += asset.download_count;
-  for (const [lang, bytes] of Object.entries(await api(`repos/${USER}/${repo.name}/languages`)))
-    langs[lang] = (langs[lang] ?? 0) + bytes;
+async function collect() {
+  const [user, all, commits, prs] = await Promise.all([
+    api(`users/${USER}`),
+    api(`users/${USER}/repos?per_page=100&type=owner`),
+    api(`search/commits?q=author:${USER}&per_page=1`),
+    api(`search/issues?q=author:${USER}+type:pr+is:merged&per_page=1`),
+  ]);
+  const langs = {};
+  const repos = await Promise.all(
+    all.filter((r) => !r.fork && !EXCLUDE.includes(r.name)).map(async (r) => {
+      const [releases, bytes] = await Promise.all([
+        api(`repos/${USER}/${r.name}/releases?per_page=100`),
+        api(`repos/${USER}/${r.name}/languages`),
+      ]);
+      for (const [lang, size] of Object.entries(bytes)) langs[lang] = (langs[lang] ?? 0) + size;
+      const downloads = releases.flatMap((x) => x.assets).reduce((sum, a) => sum + a.download_count, 0);
+      return { name: r.name, language: r.language, stars: r.stargazers_count, downloads };
+    }),
+  );
+  const stars = all.reduce((sum, r) => sum + r.stargazers_count, 0);
+  return { stars, created: user.created_at, publicRepos: user.public_repos, commits: commits.total_count, prs: prs.total_count, repos, langs };
 }
 
-const now = new Date();
-const born = new Date(user.created_at);
-let months = (now.getUTCFullYear() - born.getUTCFullYear()) * 12 + now.getUTCMonth() - born.getUTCMonth();
-if (now.getUTCDate() < born.getUTCDate()) months--;
+export function draw({ stars, created, publicRepos, commits, prs, repos, langs }) {
+  const now = new Date(), born = new Date(created);
+  let months = (now.getUTCFullYear() - born.getUTCFullYear()) * 12 + now.getUTCMonth() - born.getUTCMonth();
+  if (now.getUTCDate() < born.getUTCDate()) months--;
+  const downloads = repos.reduce((total, r) => total + r.downloads, 0);
+  const bytes = Object.values(langs).reduce((a, b) => a + b, 0);
 
-const n = (x) => x.toLocaleString("en-US");
-const row = (key, value) => `${key.padEnd(11)}${value}`;
-const title = `deva@${USER}`;
-const info = [
-  title,
-  "-".repeat(title.length),
-  row("uptime", `${Math.floor(months / 12)}y ${months % 12}m`),
-  row("commits", n(commits.total_count)),
-  row("merged prs", n(prs.total_count)),
-  row("stars", n(repos.reduce((sum, r) => sum + r.stargazers_count, 0))),
-  row("downloads", n(downloads)),
-];
+  mkdirSync("assets", { recursive: true });
+  writeFileSync("assets/banner.svg", banner({
+    commits, prs, stars, downloads,
+    uptime: `${Math.floor(months / 12)}Y ${months % 12}M`,
+    since: created.slice(0, 7).replace("-", "."),
+    langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([name, size]) => ({ name, share: size / bytes })),
+  }));
+  for (const { repo, title, lines } of PROJECTS) {
+    const r = repos.find((x) => x.name === repo);
+    if (!r) throw new Error(`project repo not found: ${repo}`);
+    const meta = [r.language, r.stars && `${r.stars} ${r.stars === 1 ? "star" : "stars"}`, r.downloads && `${r.downloads.toLocaleString("en-US")} downloads`].filter(Boolean);
+    writeFileSync(`assets/${repo}.svg`, card({ title, lines, meta }));
+  }
+  writeFileSync("assets/all-repos.svg", card({ title: "All repos", lines: ["Everything else, including forks", "and experiments."], meta: [`${publicRepos} public repos`] }));
+}
 
-const total = Object.values(langs).reduce((a, b) => a + b, 0);
-const bars = Object.entries(langs)
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, TOP_LANGS)
-  .map(([lang, bytes]) => {
-    const share = bytes / total;
-    const filled = Math.max(1, Math.round(share * 20));
-    return `${lang.padEnd(12)}${"█".repeat(filled)}${"░".repeat(20 - filled)} ${(share * 100).toFixed(1).padStart(5)}%`;
-  });
-
-const block = ["```text", `$ neofetch`, ...TUX.map((art, i) => `${art}  ${info[i]}`), "", ...bars, "```"].join("\n");
-
-const readme = readFileSync("README.md", "utf8");
-const markers = /(<!-- stats:start -->)[\s\S]*?(<!-- stats:end -->)/;
-if (!markers.test(readme)) throw new Error("stats markers not found in README.md");
-writeFileSync("README.md", readme.replace(markers, (_, start, end) => `${start}\n${block}\n${end}`));
-console.log(block);
+if (import.meta.main ?? process.argv[1]?.endsWith("stats.mjs")) draw(await collect());

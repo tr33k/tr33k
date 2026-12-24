@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [stats.mjs, .github/workflows/stats.yml]
+    paths: [stats.mjs, render.mjs, .github/workflows/stats.yml]
 
 permissions:
   contents: write
@@ -20,8 +20,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
-          git diff --quiet && exit 0
+          git add assets
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update stats"
+          git commit -m "Update stats"
           git push
