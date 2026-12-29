@@ -1,6 +1,8 @@
 // Fetches live GitHub stats and redraws the SVGs in assets/. No dependencies.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { banner, card } from "./render.mjs";
+
+const THEME = "pirate"; // or "cyberpunk"
+const { banner, card } = await import(`./themes/${THEME}.mjs`);
 
 const USER = "tr33k";
 // Copies of other people's projects that GitHub does not mark as forks.
@@ -64,9 +66,9 @@ export function draw({ stars, created, publicRepos, commits, prs, repos, langs }
     const r = repos.find((x) => x.name === repo);
     if (!r) throw new Error(`project repo not found: ${repo}`);
     const meta = [r.language, r.stars && `${r.stars} ${r.stars === 1 ? "star" : "stars"}`, r.downloads && `${r.downloads.toLocaleString("en-US")} downloads`].filter(Boolean);
-    writeFileSync(`assets/${repo}.svg`, card({ title, lines, meta }));
+    writeFileSync(`assets/${repo}.svg`, card({ repo, title, lines, meta }));
   }
-  writeFileSync("assets/all-repos.svg", card({ title: "All repos", lines: ["Everything else, including forks", "and experiments."], meta: [`${publicRepos} public repos`] }));
+  writeFileSync("assets/all-repos.svg", card({ repo: "all-repos", title: "All repos", lines: ["Everything else, including forks", "and experiments."], meta: [`${publicRepos} public repos`] }));
 }
 
 if (import.meta.main ?? process.argv[1]?.endsWith("stats.mjs")) draw(await collect());
